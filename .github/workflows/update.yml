@@ -1,0 +1,45 @@
+name: Update
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: flexisip
+            command: pkgs/flexisip/update.sh
+          - name: nixpkgs
+            command: nix flake update
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        with:
+          nix_path: nixpkgs=channel:nixos-26.11
+      - run: ${{ matrix.command }}
+      - id: version
+        run: echo "flexisip=$(jq -r .version pkgs/flexisip/sources.json)" >> "$GITHUB_OUTPUT"
+      - id: pull-request
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          branch: update/${{ matrix.name }}
+          delete-branch: true
+          commit-message: ${{ matrix.name == 'flexisip' && format('Update Flexisip to {0}', steps.version.outputs.flexisip) || 'Update nixpkgs' }}
+          title: ${{ matrix.name == 'flexisip' && format('Update Flexisip to {0}', steps.version.outputs.flexisip) || 'Update nixpkgs' }}
+          body: Opened by the Update workflow.
+      # GitHub doesn't start CI by itself for a pull request made by a workflow.
+      - if: contains(fromJSON('["created", "updated"]'), steps.pull-request.outputs.pull-request-operation)
+        run: gh workflow run ci.yml --ref "update/${{ matrix.name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

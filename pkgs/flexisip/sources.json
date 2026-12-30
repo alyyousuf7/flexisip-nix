@@ -1,0 +1,50 @@
+{
+  "version": "2.6.3",
+  "sdkVersion": "5.5.41",
+  "sources": {
+    "flexisip": {
+      "project": "BC/public/flexisip",
+      "rev": "dc26ea12ef4c17ebd3f8465308b1871c0a26305b",
+      "hash": "sha256-bn5mrRhhR96/kPNq1qYOSj4ZRg73kjSWa0lytNhH5bE="
+    },
+    "sofia-sip": {
+      "project": "BC/public/external/sofia-sip",
+      "rev": "5c6c07ea2814958aac00e02158d57097e080b158",
+      "hash": "sha256-jqMZ71X0rCnHIO2T6Cl8sPRqb5a+YdxckvXFlN8ufKY="
+    },
+    "xsd": {
+      "project": "BC/public/external/xsd",
+      "rev": "a2ca5f3676c1139346f386648f16e95ab4f34044",
+      "hash": "sha256-hWmhKT6SzXwb1vwup229svYDRSJCMg1hu+KIMXhaiQQ="
+    },
+    "linphone-sdk": {
+      "project": "BC/public/linphone-sdk",
+      "rev": "daf849c3e6d9b95ea6ad4a72cd45604b44ebf9c8",
+      "hash": "sha256-F/w44HfC/gUEa3eO8/Crfyk/RN9OEjIvHWdh+VmW6QE="
+    },
+    "mbedtls": {
+      "project": "BC/public/external/mbedtls",
+      "rev": "857ff3a350861584a9aaaf8a6ada7a8714c20135",
+      "hash": "sha256-dBXOT8ZE/fE4wbKQtibnszMX1wpySORXyCIV/b6OUwc="
+    },
+    "decaf": {
+      "project": "BC/public/external/decaf",
+      "rev": "e5cc6240690d3ffdfcbdb1e4e851954b789cd5d9",
+      "hash": "sha256-4oZtpdelyKbd2k4LAhtsLkL5Y84C1Qb02fpVywYorr8="
+    },
+    "soci": {
+      "project": "BC/public/external/soci",
+      "rev": "3a9c79088212941d0175c22cd2da8fe1bdd639df",
+      "hash": "sha256-7aSTFD4yk1i6c9cEGqdo/eJtuqoOUZUTJlZijgjuYpM="
+    },
+    "srtp": {
+      "project": "BC/public/external/srtp",
+      "rev": "930ec54bf0c5b63b7e319d8551028af897127f8c",
+      "hash": "sha256-1sufuHoj0ulqp+nIQQPKMo2q1sjVnDM4cNV0Utl7c7Y="
+    },
+    "mbedtls-framework": {
+      "rev": "dde0c4a0e448a0552f18817dcea633bb851fd288",
+      "hash": "sha256-gHaPbnu2HXnSk52DR438mFt4kCb8MAsHebbNKTflwXQ="
+    }
+  }
+}
